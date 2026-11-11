@@ -24,7 +24,7 @@ xp-multiplier:
 # Keys are either a single entity type or a category; a range set for an entity
 # type overrides the one it inherits from its category.
 # https://jd.papermc.io/paper/1.16.5/org/bukkit/entity/EntityType.html
-# ANY/ANIMALS/MONSTERS/AMBIENT/WATER_ANIMALS
+# ANY/ANIMALS/MONSTERS
 drop:
   ANIMALS: 1.0..3.0
   MONSTERS: 5.0..10.0

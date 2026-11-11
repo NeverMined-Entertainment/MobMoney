@@ -24,7 +24,7 @@ drop:
   PIG: 20.0..55.0
 ```
 
-Keys are either a category (`ANY`, `ANIMALS`, `MONSTERS`, `AMBIENT`, `WATER_ANIMALS`) or a
+Keys are either a category (`ANY`, `ANIMALS`, `MONSTERS`) or a
 single [entity type](https://jd.papermc.io/paper/1.16.5/org/bukkit/entity/EntityType.html).
 A specific mob wins over its category, so in the example above pigs pay 20–55 even though
 they're animals. Anything you don't list pays nothing.

@@ -10,8 +10,15 @@ import me.wyne.mobmoney.LoadableProvider
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.entity.Ambient
 import org.bukkit.entity.Animals
+import org.bukkit.entity.EnderDragon
 import org.bukkit.entity.EntityType
+import org.bukkit.entity.Ghast
+import org.bukkit.entity.IronGolem
 import org.bukkit.entity.Monster
+import org.bukkit.entity.Phantom
+import org.bukkit.entity.Shulker
+import org.bukkit.entity.Slime
+import org.bukkit.entity.Snowman
 import org.bukkit.entity.WaterMob
 import java.util.EnumMap
 import java.util.EnumSet
@@ -44,18 +51,28 @@ class DropProvider : LoadableProvider<DoubleRange>("drop", Factory) {
     }
 
     companion object EntityCategories {
-        private fun entitiesOf(category: Class<*>): Set<EntityType> =
+        private fun entitiesOf(vararg categories: Class<*>): Set<EntityType> =
             EntityType.entries
-                .filter { it.entityClass != null }
-                .filter { category.isAssignableFrom(it.entityClass!!) }
+                .filter { type -> type.entityClass?.let { entity -> categories.any { it.isAssignableFrom(entity) } } == true }
                 .toSet()
 
         val CATEGORY_MAP: Map<String, Set<EntityType>> = mapOf(
             "ANY" to EnumSet.allOf(EntityType::class.java),
-            "MONSTERS" to entitiesOf(Monster::class.java),
-            "ANIMALS" to entitiesOf(Animals::class.java),
-            "AMBIENT" to entitiesOf(Ambient::class.java),
-            "WATER_ANIMALS" to entitiesOf(WaterMob::class.java)
+            "MONSTERS" to entitiesOf(
+                Monster::class.java,
+                Ghast::class.java,
+                Phantom::class.java,
+                Slime::class.java,
+                Shulker::class.java,
+                EnderDragon::class.java
+            ),
+            "ANIMALS" to entitiesOf(
+                Animals::class.java,
+                Ambient::class.java,
+                WaterMob::class.java,
+                IronGolem::class.java,
+                Snowman::class.java
+            )
         )
     }
 
