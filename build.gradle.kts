@@ -17,6 +17,7 @@ dependencies {
     compileOnly(libs.commandApi)
     compileOnly(libs.infPoints)
     compileOnly(libs.storm)
+    compileOnly(libs.invest)
 
     implementation(project(":api"))
     implementation(libs.guice)
@@ -85,7 +86,7 @@ bukkit {
     main = "me.wyne.mobmoney.MobMoney"
     apiVersion = "1.16"
     depend = listOf("InfPoints")
-    softDepend = listOf("CommandAPI", "Storm")
+    softDepend = listOf("CommandAPI", "Storm", "Invest")
     permissions {
         register("mobmoney.*") {
             children = listOf("mobmoney.reload")

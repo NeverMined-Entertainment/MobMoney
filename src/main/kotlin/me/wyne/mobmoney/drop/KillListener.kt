@@ -2,6 +2,8 @@ package me.wyne.mobmoney.drop
 
 import com.google.inject.Inject
 import com.google.inject.Singleton
+import me.wyne.wutils.config.Config
+import me.wyne.wutils.config.ConfigEntry
 import me.wyne.wutils.i18n.I18n
 import me.wyne.wutils.i18n.kotlin.placeholderComponent
 import me.wyne.wutils.i18n.kotlin.replaceComponent
@@ -22,11 +24,16 @@ class KillListener @Inject constructor(
     private val dropProvider: DropProvider,
     private val multiplierProvider: MultiplierProvider,
     private val xpMultiplierProvider: XpMultiplierProvider,
+    private val invest: InvestModifier,
     private val currencyConfig: CurrencyConfig,
     private val messageConfig: MessageConfig,
 ) : Listener {
 
+    @ConfigEntry(section = "invest", comment = "Invest route key multiplying mob experience drops; leave empty to disable")
+    private val expRoute = "exp"
+
     init {
+        Config.global.registerConfigObject(this)
         Bukkit.getPluginManager().registerEvents(this, plugin)
     }
 
@@ -37,7 +44,8 @@ class KillListener @Inject constructor(
         val entityType = e.entityType
         val baseDrop = dropProvider.getDrop(entityType)
         val multiplier = multiplierProvider.getMultiplier(player)
-        e.droppedExp = (e.droppedExp * xpMultiplierProvider.getMultiplier(player)).toInt()
+        val xpMultiplier = xpMultiplierProvider.getMultiplier(player) * invest.multiplier(expRoute)
+        e.droppedExp = (e.droppedExp * xpMultiplier).toInt()
         val event = MoneyDropEvent(player, baseDrop, multiplier)
         if (!event.callEvent())
             return

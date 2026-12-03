@@ -22,6 +22,7 @@ import me.wyne.mobmoney.MobMoney.Companion.logger
 import me.wyne.mobmoney.module.CommandModule
 import me.wyne.mobmoney.module.ConfigModule
 import me.wyne.mobmoney.module.DropModule
+import me.wyne.mobmoney.module.InvestModule
 import me.wyne.mobmoney.module.PluginModule
 import me.wyne.mobmoney.module.StormModule
 
@@ -67,6 +68,7 @@ object InitializeInjector : PluginStep<MobMoney> {
                 PluginModule(plugin),
                 ConfigModule,
                 DropModule,
+                InvestModule,
                 StormModule,
                 CommandModule
             )
